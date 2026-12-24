@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <link rel="icon" type="image/png" href="assets/22cafe-logo.png">
+  <link rel="stylesheet" href="admin.css">
+  <title>จัดการร้าน 22cafe</title>
+</head>
+<body>
+  <header class="admin-header">
+    <a class="admin-brand" href="index.html">
+      <img src="assets/22cafe-logo.png" alt="">
+      <span>22cafe <small>เจ้าของร้าน</small></span>
+    </a>
+    <a class="back-link" href="index.html">กลับหน้าร้าน</a>
+  </header>
+
+  <main class="admin-container">
+    <section class="notice-card" id="setup-notice" hidden>
+      <h1>ตั้งค่าระบบร้านก่อนใช้งาน</h1>
+      <p id="setup-message"></p>
+      <a href="README.md">ดูคู่มือตั้งค่า Firebase</a>
+    </section>
+
+    <section class="login-card" id="login-view" hidden>
+      <div class="section-kicker">OWNER ACCESS</div>
+      <h1>เข้าสู่ระบบเจ้าของร้าน</h1>
+      <p>สำหรับจัดการเมนู ออเดอร์ และตรวจสอบการชำระเงิน</p>
+      <form id="login-form">
+        <label class="field">
+          <span>อีเมล</span>
+          <input id="login-email" type="email" autocomplete="username" required>
+        </label>
+        <label class="field">
+          <span>รหัสผ่าน</span>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+        </label>
+        <p class="form-message" id="login-message" role="alert" hidden></p>
+        <button class="primary-button" type="submit">เข้าสู่ระบบ</button>
+      </form>
+      <small>บัญชีเจ้าของร้านต้องสร้างและอนุญาตสิทธิ์ไว้ใน Firebase ก่อน</small>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <div class="section-kicker">STORE MANAGEMENT</div>
+          <h1>จัดการร้าน 22cafe</h1>
+          <p id="owner-email"></p>
+        </div>
+        <div class="dashboard-actions">
+          <button class="secondary-button" id="toggle-alert-sound" type="button" aria-pressed="false">เปิดเสียงแจ้งเตือน</button>
+          <button class="secondary-button" id="sign-out" type="button">ออกจากระบบ</button>
+        </div>
+      </div>
+      <p class="subtle alert-sound-note" id="alert-sound-message" role="status">เปิดเสียงแจ้งเตือนเพื่อให้มีเสียงเมื่อมีออเดอร์ใหม่หรือคำขอสมาชิกใหม่</p>
+      <p class="subtle alert-sound-note" id="push-notification-message" role="status">การแจ้งเตือนเมื่อปิดหน้าจอพร้อมตั้งค่าเมื่อใช้แอป Android</p>
+
+      <div class="admin-grid">
+        <section class="admin-card">
+          <div class="card-heading">
+            <div>
+              <div class="section-kicker">MENU</div>
+              <h2>เมนูสินค้า</h2>
+            </div>
+            <button class="secondary-button" id="seed-menu" type="button">เพิ่มเมนูตัวอย่าง</button>
+          </div>
+          <p class="form-message" id="product-message" role="status" hidden></p>
+          <form id="product-form" class="editor-form">
+            <input id="product-id" type="hidden">
+            <label class="field">
+              <span>ชื่อเมนู</span>
+              <input id="product-name" maxlength="80" required>
+            </label>
+            <div class="two-columns">
+              <label class="field">
+                <span>ราคา (บาท)</span>
+                <input id="product-price" type="number" min="1" max="100000" step="1" required>
+              </label>
+              <label class="field">
+                <span>หมวดหมู่</span>
+                <select id="product-category">
+                  <option value="coffee">กาแฟ</option>
+                  <option value="non-coffee">เครื่องดื่มอื่น</option>
+                  <option value="bakery">เบเกอรี่</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>รายละเอียด</span>
+              <textarea id="product-desc" maxlength="240" rows="2"></textarea>
+            </label>
+            <label class="field">
+              <span>รูปภาพเมนู (ถ่ายหรือเลือกจากอุปกรณ์)</span>
+              <input id="product-image" placeholder="หรือใส่ URL https / assets/products/latte.jpg">
+            </label>
+            <input id="product-image-data" type="hidden">
+            <input id="product-image-camera" type="file" accept="image/*" capture="environment" hidden>
+            <input id="product-image-file" type="file" accept="image/*" hidden>
+            <div class="image-upload-actions">
+              <button class="secondary-button" id="capture-product-image" type="button">ถ่ายภาพด้วยกล้อง</button>
+              <button class="secondary-button" id="choose-product-image" type="button">เลือกรูปจากอุปกรณ์</button>
+            </div>
+            <img class="product-image-preview" id="product-image-preview" alt="ตัวอย่างรูปเมนู" hidden>
+            <p class="subtle">รูปจากกล้องจะถูกย่อและบันทึกพร้อมเมนู โดยไม่ต้องเปิด Firebase Storage</p>
+            <label class="check-field">
+              <input id="product-available" type="checkbox" checked>
+              <span>แสดงเมนูและเปิดให้สั่ง</span>
+            </label>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">บันทึกเมนู</button>
+              <button class="secondary-button" id="reset-product" type="button">ล้างฟอร์ม</button>
+            </div>
+          </form>
+          <div id="product-list" class="record-list"></div>
+        </section>
+
+        <section class="admin-card">
+          <div class="section-kicker">ORDERS</div>
+          <h2>ออเดอร์และการชำระเงิน</h2>
+          <p class="subtle">ตรวจยอดโอนก่อนยืนยันสถานะชำระเงินทุกครั้ง</p>
+          <p class="form-message" id="orders-message" role="status" hidden></p>
+          <div id="orders-list" class="record-list"></div>
+        </section>
+
+        <section class="admin-card">
+          <div class="section-kicker">MEMBERSHIP</div>
+          <h2>คำขอสมัครสมาชิก</h2>
+          <p class="subtle">ตรวจสอบข้อมูลลูกค้า แล้วกดรับเป็นสมาชิก</p>
+          <p class="form-message" id="members-message" role="status" hidden></p>
+          <div id="members-list" class="record-list"></div>
+        </section>
+
+        <section class="admin-card settings-card">
+          <div class="section-kicker">PAYMENT & DELIVERY</div>
+          <h2>ช่องทางชำระเงินและจัดส่ง</h2>
+          <p class="subtle">ข้อมูลบัญชีและ QR จะแสดงให้ลูกค้าเห็นบนหน้าชำระเงิน</p>
+          <p class="form-message" id="settings-message" role="status" hidden></p>
+          <form id="settings-form" class="editor-form">
+            <label class="field">
+              <span>ชื่อธนาคาร</span>
+              <input id="bank-name" maxlength="80">
+            </label>
+            <div class="two-columns">
+              <label class="field">
+                <span>ชื่อบัญชี</span>
+                <input id="account-name" maxlength="100">
+              </label>
+              <label class="field">
+                <span>เลขบัญชี</span>
+                <input id="account-number" maxlength="40">
+              </label>
+            </div>
+            <label class="field">
+              <span>PromptPay ID (ถ้ามี)</span>
+              <input id="promptpay-id" maxlength="30">
+            </label>
+            <label class="field">
+              <span>URL รูป PromptPay QR (ถ้ามี)</span>
+              <input id="promptpay-qr" placeholder="assets/payment-qr.jpeg หรือ URL รูปภาพ https">
+            </label>
+            <input id="promptpay-qr-data" type="hidden">
+            <input id="promptpay-qr-file" type="file" accept="image/*" hidden>
+            <div class="image-upload-actions">
+              <button class="secondary-button" id="choose-promptpay-qr" type="button">เลือกรูป QR จากอุปกรณ์</button>
+            </div>
+            <img class="payment-qr-preview" id="promptpay-qr-preview" alt="ตัวอย่างรูป PromptPay QR" hidden>
+            <p class="subtle">เลือกรูปจากอุปกรณ์ได้ หรือใส่ URL เดิมก็ได้ รูปจะถูกย่อก่อนบันทึก</p>
+            <p class="subtle">ถ้ารูป QR โหลดไม่ได้ แอปจะใช้รูปสำรองที่ฝังอยู่ในแอปแทน</p>
+            <label class="field">
+              <span>ค่าจัดส่งแบบอัตราเดียว (บาท)</span>
+              <input id="delivery-fee" type="number" min="0" max="10000" step="1" value="0" required>
+            </label>
+            <button class="primary-button" type="submit">บันทึกการตั้งค่า</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="firebase-config.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/firebase-client.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

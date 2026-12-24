@@ -1,0 +1,9 @@
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+22cafe.apk
+22cafe-v*.apk
+app/google-services.json
+google-services.json

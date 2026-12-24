@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <link rel="icon" type="image/png" href="assets/22cafe-logo.png">
+  <title>22cafe — กาแฟดี ๆ ในทุกวัน</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #29231f;
+      --muted: #82776e;
+      --cream: #f7f4ed;
+      --paper: #fffefa;
+      --brown: #75472f;
+      --brown-dark: #4a2d21;
+      --orange: #e89a52;
+      --line: #e9e2d8;
+      --shadow: 0 16px 42px rgba(67, 45, 28, .09);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    @font-face {
+      font-family: "Kanit";
+      src: url("assets/fonts/Kanit-Regular.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Kanit";
+      src: url("assets/fonts/Kanit-Medium.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Kanit";
+      src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Kanit";
+      src: url("assets/fonts/Kanit-Bold.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+    }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Kanit", "Leelawadee UI", Tahoma, sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      background: var(--brown-dark);
+      color: #fff8ef;
+      padding: 9px 16px;
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: .02em;
+    }
+    .topbar strong { color: #ffc687; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid rgba(233, 226, 216, .85);
+      background: rgba(255, 254, 250, .94);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-wordmark {
+      font-family: "Kanit", sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.055em;
+    }
+    .brand-numbers {
+      color: #b86f3e;
+      font-style: normal;
+      letter-spacing: -.12em;
+    }
+    .brand-cafe {
+      margin-left: 4px;
+      color: var(--brown-dark);
+      font-size: .94em;
+      font-style: italic;
+      letter-spacing: -.045em;
+    }
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(185, 140, 103, .55);
+      border-radius: 50%;
+      background: #21150d;
+      box-shadow: 0 3px 12px rgba(67, 45, 28, .15);
+      object-fit: cover;
+    }
+    .nav-links { display: flex; gap: 30px; align-items: center; }
+    .nav-links a {
+      color: #61564e;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--brown); }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
+    .nav-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--brown-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .nav-action:hover { border-color: #c9ab91; }
+    .nav-action-icon { font-size: 15px; }
+    .cart-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--brown);
+      color: white;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform .2s, background .2s;
+    }
+    .cart-button:hover { transform: translateY(-2px); background: var(--brown-dark); }
+    .cart-count {
+      display: grid;
+      min-width: 22px;
+      height: 22px;
+      place-items: center;
+      padding-inline: 5px;
+      border-radius: 99px;
+      background: #f4bf83;
+      color: #392519;
+      font-size: 12px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 390px;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 24px;
+      overflow: hidden;
+      margin-top: 28px;
+      padding: 48px 58px;
+      border-radius: 30px;
+      background-color: #e5eadc;
+      background-image:
+        linear-gradient(90deg, rgba(247, 244, 237, .9) 0%, rgba(247, 244, 237, .78) 50%, rgba(247, 244, 237, .55) 100%),
+        url("assets/hero/meadow.webp");
+      background-position: center, center 52%;
+      background-size: cover, cover;
+      background-repeat: no-repeat;
+    }
+    .hero::before {
+      position: absolute;
+      content: "";
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 330px; height: 330px; right: 6%; top: -190px;
+      background: rgba(255, 255, 255, .26);
+      z-index: 0;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+      color: var(--brown);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .06em;
+    }
+    .eyebrow::before { width: 24px; height: 2px; background: var(--orange); content: ""; }
+    h1 {
+      max-width: 500px;
+      margin: 0;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.16;
+      letter-spacing: -.04em;
+    }
+    h1 span { color: var(--brown); }
+    .hero-copy p {
+      max-width: 430px;
+      margin: 18px 0 25px;
+      color: #6d6055;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: var(--brown);
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(117, 71, 47, .18);
+    }
+    .hero-art {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 320px;
+      place-items: center;
+    }
+    .hero-coffee-photo {
+      width: min(100%, 290px);
+      height: 310px;
+      border: 7px solid rgba(255, 254, 250, .88);
+      border-radius: 140px 140px 22px 22px;
+      object-fit: cover;
+      object-position: center 54%;
+      box-shadow: 0 20px 38px rgba(32, 25, 19, .28);
+    }
+    .floating-note {
+      position: absolute;
+      right: 2%;
+      bottom: 8%;
+      z-index: 2;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      color: var(--brown);
+      font-size: 13px;
+      font-weight: 700;
+      transform: rotate(4deg);
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 20px 0 58px;
+    }
+    .benefit {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 17px 19px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 254, 250, .72);
+    }
+    .benefit-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      place-items: center;
+      border-radius: 14px;
+      background: #f3e8da;
+      font-size: 20px;
+    }
+    .benefit strong { display: block; font-size: 14px; }
+    .benefit small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+
+    .menu-section { padding-bottom: 76px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 23px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(25px, 3vw, 34px);
+      letter-spacing: -.03em;
+    }
+    .section-heading p { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+    .search {
+      width: min(240px, 100%);
+      padding: 11px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      outline: 0;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .search:focus { border-color: #b98c67; box-shadow: 0 0 0 3px rgba(185, 140, 103, .14); }
+    .filters {
+      display: flex;
+      gap: 9px;
+      margin-bottom: 23px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .filter {
+      flex: 0 0 auto;
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: #695e55;
+      font-size: 13px;
+    }
+    .filter.active, .filter:hover {
+      border-color: var(--brown);
+      background: var(--brown);
+      color: white;
+    }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .product-card {
+      overflow: hidden;
+      border: 1px solid #eee8df;
+      border-radius: 20px;
+      background: var(--paper);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .product-art {
+      position: relative;
+      height: 164px;
+      overflow: hidden;
+      background: #efe2d3;
+    }
+    .product-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .product-card:hover .product-photo { transform: scale(1.04); }
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #fffefa;
+      color: var(--brown);
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .product-info { padding: 15px; }
+    .product-name { margin: 0; font-size: 15px; }
+    .product-desc { min-height: 36px; margin: 7px 0 13px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { color: var(--brown); font-size: 16px; font-weight: 800; }
+    .add-button {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 0;
+      border-radius: 12px;
+      background: #f1e5d7;
+      color: var(--brown);
+      font-size: 21px;
+      transition: background .2s, color .2s;
+    }
+    .add-button:hover { background: var(--brown); color: white; }
+    .empty-results { grid-column: 1 / -1; padding: 50px 20px; text-align: center; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); background: #f1ece3; }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 25px;
+      color: #71665d;
+      font-size: 12px;
+    }
+    .footer-inner strong { color: var(--brown-dark); }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      background: rgba(38, 29, 23, .42);
+    }
+    .overlay.open { display: block; }
+    .cart-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: flex;
+      width: min(430px, 100%);
+      height: 100%;
+      flex-direction: column;
+      background: var(--paper);
+      box-shadow: -18px 0 40px rgba(34, 24, 18, .16);
+      animation: slide-in .22s ease-out;
+    }
+    @keyframes slide-in { from { transform: translateX(30px); opacity: .5; } to { transform: translateX(0); opacity: 1; } }
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-header h2 { margin: 0; font-size: 20px; }
+    .close-button {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      font-size: 20px;
+    }
+    .cart-items { flex: 1; overflow: auto; padding: 10px 22px; }
+    .cart-empty { padding: 55px 10px; text-align: center; color: var(--muted); }
+    .cart-empty span { display: block; margin-bottom: 10px; font-size: 43px; }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0ebe4;
+    }
+    .cart-item-art {
+      width: 52px;
+      height: 52px;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #f2e7db;
+    }
+    .cart-item-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cart-item-name { margin: 0 0 5px; font-size: 13px; }
+    .cart-item-price { color: var(--brown); font-size: 12px; font-weight: 700; }
+    .qty-control { display: flex; align-items: center; gap: 8px; }
+    .qty-control button {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--brown);
+    }
+    .qty-control span { min-width: 13px; text-align: center; font-size: 12px; }
+    .cart-footer { padding: 20px 22px 24px; border-top: 1px solid var(--line); }
+    .subtotal { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 14px; }
+    .subtotal strong { color: var(--brown); font-size: 18px; }
+    .checkout-button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--brown);
+      color: white;
+      font-weight: 800;
+    }
+    .checkout-button:disabled { cursor: not-allowed; background: #b9ada3; }
+    .checkout-panel { width: min(520px, 100%); }
+    #checkout-form { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+    .checkout-content { flex: 1; overflow: auto; padding: 18px 22px; }
+    .form-field { display: block; margin-bottom: 15px; }
+    .form-field > span, .form-field legend { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      outline: 0;
+      background: white;
+      color: var(--ink);
+    }
+    .form-field textarea { min-height: 75px; resize: vertical; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: #b98c67;
+      box-shadow: 0 0 0 3px rgba(185, 140, 103, .14);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .option-group { margin: 0 0 18px; padding: 0; border: 0; }
+    .option-group legend { margin-bottom: 9px; font-size: 14px; font-weight: 800; }
+    .option-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .option-chip { position: relative; }
+    .option-chip input { position: absolute; opacity: 0; }
+    .option-chip span {
+      display: block;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #695e55;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .option-chip input:checked + span { border-color: var(--brown); background: var(--brown); color: white; }
+    .option-chip input:focus-visible + span { outline: 3px solid rgba(185, 140, 103, .4); }
+    .checkout-summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px;
+      border-radius: 13px;
+      background: #f5eee5;
+      font-size: 13px;
+    }
+    .checkout-summary strong { color: var(--brown); font-size: 17px; }
+    .payment-info {
+      margin: 0 0 15px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fffefa;
+      color: #62574f;
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+    .payment-info img { display: block; width: min(210px, 100%); margin: 10px auto 0; border-radius: 10px; }
+    .payment-info p { margin: 4px 0; }
+    .form-hint { margin: -7px 0 15px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .form-error { margin: 0 0 12px; color: #a1372a; font-size: 13px; }
+    .form-success { padding: 24px 12px; color: var(--brown-dark); text-align: center; line-height: 1.8; }
+    .form-success strong { display: block; margin: 8px 0; font-size: 18px; }
+    .tracking-card {
+      margin: 12px 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fffefa;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .tracking-card p { margin: 4px 0; }
+    .tracking-card strong { color: var(--brown-dark); }
+    .tracking-status { color: var(--brown); font-weight: 800; }
+    .tracking-empty { padding: 28px 10px; color: var(--muted); text-align: center; }
+    .admin-link { color: var(--brown); text-decoration: none; }
+    .admin-link:hover { text-decoration: underline; }
+    .service-status {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .notice {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 20;
+      max-width: calc(100% - 44px);
+      padding: 13px 18px;
+      border-radius: 13px;
+      background: var(--brown-dark);
+      color: white;
+      box-shadow: var(--shadow);
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: .2s;
+    }
+    .notice.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 850px) {
+      .hero { padding-inline: 38px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 17px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 460px); }
+      .topbar { font-size: 11px; }
+      .nav { height: 64px; }
+      .brand-wordmark { font-size: 23px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .nav-links { display: none; }
+      .nav-actions { gap: 6px; }
+      .nav-action, .cart-button { min-height: 38px; padding: 8px 10px; font-size: 12px; }
+      .nav-action-label { display: none; }
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 16px;
+        padding: 34px 26px 8px;
+        border-radius: 23px;
+      }
+      .hero-copy p { margin-block: 13px 19px; font-size: 13px; }
+      .hero-art { min-height: 250px; margin-top: 12px; }
+      .hero-coffee-photo {
+        width: min(100%, 190px);
+        height: 235px;
+        border-width: 5px;
+        border-radius: 100px 100px 18px 18px;
+      }
+      .floating-note { right: 2%; bottom: 3%; font-size: 11px; }
+      .benefits { grid-template-columns: 1fr; gap: 9px; margin: 13px 0 42px; }
+      .benefit { padding: 12px 14px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 13px; }
+      .search { width: 100%; }
+      .product-grid { gap: 11px; }
+      .product-art { height: 132px; }
+      .product-info { padding: 12px; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .product-desc { min-height: 48px; font-size: 11px; }
+      .product-name { font-size: 13px; }
+      .price { font-size: 14px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">กาแฟแก้วโปรด ส่งถึงคุณง่าย ๆ <strong>ส่งฟรีเมื่อสั่งครบ 300 บาท</strong></div>
+  <header>
+    <nav class="nav container" aria-label="เมนูหลัก">
+      <a class="brand" href="#" aria-label="22cafe หน้าแรก">
+        <img class="brand-mark" src="assets/22cafe-logo.png" alt="" aria-hidden="true">
+        <span class="brand-wordmark"><span class="brand-numbers">22</span><span class="brand-cafe">cafe</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">หน้าแรก</a>
+        <a href="#menu">เมนูของเรา</a>
+        <a href="#about">เกี่ยวกับร้าน</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-action" id="open-order-tracking" type="button" aria-label="ติดตามสถานะออเดอร์">
+          <span class="nav-action-icon" aria-hidden="true">📦</span><span class="nav-action-label">ติดตามออเดอร์</span>
+        </button>
+        <button class="nav-action" id="open-membership" type="button" aria-label="สมัครสมาชิก">
+          <span class="nav-action-icon" aria-hidden="true">👤</span><span class="nav-action-label">สมัครสมาชิก</span>
+        </button>
+        <button class="cart-button" id="open-cart" type="button" aria-label="เปิดตะกร้าสินค้า">
+          <span aria-hidden="true">🛒</span><span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">BREWED WITH CARE</div>
+        <h1>เริ่มวันดี ๆ<br>ด้วย <span>กาแฟแก้วโปรด</span></h1>
+        <p>คัดเมล็ดกาแฟคุณภาพ คั่วสดใหม่ทุกวัน ชงด้วยใจให้ทุกแก้วเป็นช่วงเวลาดี ๆ ของคุณ</p>
+        <a class="primary-link" href="#menu">เลือกเมนูโปรด <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-coffee-photo" src="assets/hero/steaming-coffee.webp" alt="">
+        <div class="floating-note">เมล็ดกาแฟคั่วสดใหม่ทุกวัน ✦</div>
+      </div>
+    </section>
+
+    <section class="benefits container" id="about" aria-label="จุดเด่นของร้าน">
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">🌱</span>
+        <span><strong>คัดสรรเมล็ดกาแฟ</strong><small>คุณภาพดีจากแหล่งปลูก</small></span>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">✨</span>
+        <span><strong>ชงสดทุกแก้ว</strong><small>ใส่ใจในทุกขั้นตอน</small></span>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">🛵</span>
+        <span><strong>สั่งง่าย ส่งไว</strong><small>อร่อยได้ที่บ้านหรือที่ทำงาน</small></span>
+      </div>
+    </section>
+
+    <section class="menu-section container" id="menu">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">OUR MENU</div>
+          <h2>เมนูแนะนำจากทางร้าน</h2>
+          <p>เลือกความอร่อยที่ใช่สำหรับวันนี้</p>
+        </div>
+        <label>
+          <span class="visually-hidden"></span>
+          <input class="search" id="search" type="search" placeholder="ค้นหาเมนู..." aria-label="ค้นหาเมนู">
+        </label>
+      </div>
+      <div class="filters" id="filters" aria-label="กรองหมวดหมู่">
+        <button class="filter active" type="button" data-category="all">ทั้งหมด</button>
+        <button class="filter" type="button" data-category="coffee">กาแฟ</button>
+        <button class="filter" type="button" data-category="non-coffee">ไม่มีกาแฟ</button>
+        <button class="filter" type="button" data-category="bakery">เบเกอรี่</button>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="service-status" id="menu-status" role="status" hidden></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner container">
+      <span><strong>22cafe</strong> — กาแฟดี ๆ ในทุกวัน</span>
+      <span>เปิดทุกวัน 08:00–18:00 น. · โทร. 02-123-4567</span>
+      <a class="admin-link" href="admin.html">สำหรับเจ้าของร้าน</a>
+    </div>
+  </footer>
+
+  <div class="overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-header">
+        <h2 id="cart-title">ตะกร้าของฉัน</h2>
+        <button class="close-button" id="close-cart" type="button" aria-label="ปิดตะกร้า">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-footer">
+        <div class="subtotal"><span>ยอดรวม</span><strong id="subtotal">฿0</strong></div>
+        <button class="checkout-button" id="checkout" type="button" disabled>ยืนยันรายการสั่งซื้อ</button>
+      </div>
+    </aside>
+  </div>
+  <div class="overlay" id="customize-overlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="customize-title">
+      <div class="cart-header">
+        <h2 id="customize-title">เลือกตัวเลือกเครื่องดื่ม</h2>
+        <button class="close-button" id="close-customize" type="button" aria-label="ปิด">×</button>
+      </div>
+      <form id="customize-form">
+        <div class="checkout-content">
+          <p id="customize-product-name"></p>
+          <fieldset class="option-group">
+            <legend>อุณหภูมิ</legend>
+            <div class="option-list">
+              <label class="option-chip"><input type="radio" name="temperature" value="hot"><span>ร้อน</span></label>
+              <label class="option-chip"><input type="radio" name="temperature" value="iced" checked><span>เย็น</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="option-group">
+            <legend>ระดับความหวาน</legend>
+            <div class="option-list">
+              <label class="option-chip"><input type="radio" name="sweetness" value="normal" checked><span>หวานปกติ</span></label>
+              <label class="option-chip"><input type="radio" name="sweetness" value="less"><span>หวานน้อย</span></label>
+              <label class="option-chip"><input type="radio" name="sweetness" value="none"><span>ไม่หวาน</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="cart-footer">
+          <button class="checkout-button" type="submit">เพิ่มลงตะกร้า</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+  <div class="overlay" id="checkout-overlay" aria-hidden="true">
+    <aside class="cart-panel checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <div class="cart-header">
+        <h2 id="checkout-title">ชำระเงินและยืนยันออเดอร์</h2>
+        <button class="close-button" id="close-checkout" type="button" aria-label="ปิด">×</button>
+      </div>
+      <form id="checkout-form">
+        <div class="checkout-content" id="checkout-fields">
+          <div class="checkout-summary">
+            <span>ยอดที่ต้องชำระ <small id="delivery-fee-label"></small></span>
+            <strong id="checkout-total">฿0</strong>
+          </div>
+          <label class="form-field">
+            <span>ชื่อผู้สั่ง</span>
+            <input id="customer-name" name="customerName" autocomplete="name" minlength="2" maxlength="100" required>
+          </label>
+          <label class="form-field">
+            <span>เบอร์โทรศัพท์</span>
+            <input id="customer-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\(\) \-]{8,20}" required>
+          </label>
+          <label class="form-field">
+            <span>รับสินค้าแบบ</span>
+            <select id="fulfillment" name="fulfillment">
+              <option value="pickup">รับที่ร้าน</option>
+              <option value="delivery">จัดส่ง</option>
+            </select>
+          </label>
+          <label class="form-field" id="delivery-address-field" hidden>
+            <span>ที่อยู่จัดส่ง</span>
+            <textarea id="delivery-address" name="deliveryAddress" autocomplete="street-address" minlength="8" maxlength="500"></textarea>
+          </label>
+          <label class="form-field">
+            <span>ช่องทางชำระเงิน</span>
+            <select id="payment-method" name="paymentMethod">
+              <option value="bank">โอนเข้าบัญชีธนาคาร</option>
+              <option value="promptpay">PromptPay QR</option>
+            </select>
+          </label>
+          <div class="payment-info" id="payment-info" aria-live="polite"></div>
+          <p class="form-hint">ชำระตามยอดข้างต้นก่อน แล้วกรอกข้อมูลอ้างอิงการโอน เจ้าของร้านจะตรวจสอบและยืนยันยอดด้วยตนเอง</p>
+          <div class="form-grid">
+            <label class="form-field">
+              <span>ยอดที่โอน (บาท)</span>
+              <input id="payment-amount" name="paymentAmount" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" required>
+            </label>
+            <label class="form-field">
+              <span>วันและเวลาที่โอน</span>
+              <input id="payment-time" name="paymentTime" type="datetime-local" required>
+            </label>
+          </div>
+          <label class="form-field">
+            <span>เลขอ้างอิงการโอน / หมายเหตุ</span>
+            <input id="payment-reference" name="paymentReference" minlength="2" maxlength="100" required>
+          </label>
+          <p class="form-error" id="checkout-error" role="alert" hidden></p>
+        </div>
+        <div class="form-success" id="checkout-success" hidden></div>
+        <div class="cart-footer" id="checkout-actions">
+          <button class="checkout-button" id="place-order" type="submit">ส่งออเดอร์ให้ร้านตรวจสอบ</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+  <div class="overlay" id="order-tracking-overlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="order-tracking-title">
+      <div class="cart-header">
+        <h2 id="order-tracking-title">ติดตามสถานะออเดอร์</h2>
+        <button class="close-button" id="close-order-tracking" type="button" aria-label="ปิด">×</button>
+      </div>
+      <div class="cart-items" id="tracked-orders" aria-live="polite"></div>
+    </aside>
+  </div>
+  <div class="overlay" id="membership-overlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="membership-title">
+      <div class="cart-header">
+        <h2 id="membership-title">สมัครสมาชิก 22cafe</h2>
+        <button class="close-button" id="close-membership" type="button" aria-label="ปิด">×</button>
+      </div>
+      <div class="checkout-content">
+        <p class="form-hint">กรอกชื่อและเบอร์โทรเพื่อส่งคำขอ เจ้าของร้านจะตรวจสอบและกดรับเป็นสมาชิก</p>
+        <form id="membership-form">
+          <label class="form-field">
+            <span>ชื่อ</span>
+            <input id="member-name" name="name" autocomplete="name" minlength="2" maxlength="100" required>
+          </label>
+          <label class="form-field">
+            <span>เบอร์โทรศัพท์</span>
+            <input id="member-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\(\) \-]{8,20}" required>
+          </label>
+          <p class="form-error" id="membership-error" role="alert" hidden></p>
+          <button class="checkout-button" id="submit-membership" type="submit">ยืนยันสมัครสมาชิก</button>
+        </form>
+        <div class="tracking-card" id="membership-status-card" role="status" aria-live="polite" hidden></div>
+      </div>
+    </aside>
+  </div>
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+  <script src="firebase-config.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/firebase-client.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>
